@@ -1,0 +1,155 @@
+ERROR - 2026-12-11 23:45:58 --> near ")": syntax error
+in SYSTEMPATH\Database\SQLite3\Connection.php on line 158.
+ 1 SYSTEMPATH\Database\SQLite3\Connection.php(158): SQLite3->exec('INSERT INTO `db_tb_stok` ()
+VALUES (\'BBM\',51440,17200,2000,20000,50000,10000,\'PRM-01\',1,\'Pertalite\',\'2026-12-05\',1,1,1,1,\'T-01\',14400000,1440), (\'BBM\',53240,15400,2000,20000,51440,10000,\'PRM-01\',1,\'Pertalite\',\'2026-12-06\',2,2,1,1,\'T-01\',18000000,1800), ()')
+ 2 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\SQLite3\Connection->execute('INSERT INTO `db_tb_stok` ()
+VALUES (\'BBM\',51440,17200,2000,20000,50000,10000,\'PRM-01\',1,\'Pertalite\',\'2026-12-05\',1,1,1,1,\'T-01\',14400000,1440), (\'BBM\',53240,15400,2000,20000,51440,10000,\'PRM-01\',1,\'Pertalite\',\'2026-12-06\',2,2,1,1,\'T-01\',18000000,1800), ()')
+ 3 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `db_tb_stok` ()
+VALUES (\'BBM\',51440,17200,2000,20000,50000,10000,\'PRM-01\',1,\'Pertalite\',\'2026-12-05\',1,1,1,1,\'T-01\',14400000,1440), (\'BBM\',53240,15400,2000,20000,51440,10000,\'PRM-01\',1,\'Pertalite\',\'2026-12-06\',2,2,1,1,\'T-01\',18000000,1800), ()')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1853): CodeIgniter\Database\BaseConnection->query('INSERT INTO `db_tb_stok` ()
+VALUES (\'BBM\',51440,17200,2000,20000,50000,10000,\'PRM-01\',1,\'Pertalite\',\'2026-12-05\',1,1,1,1,\'T-01\',14400000,1440), (\'BBM\',53240,15400,2000,20000,51440,10000,\'PRM-01\',1,\'Pertalite\',\'2026-12-06\',2,2,1,1,\'T-01\',18000000,1800), ()', null, false)
+ 5 SYSTEMPATH\Database\BaseBuilder.php(2248): CodeIgniter\Database\BaseBuilder->batchExecute('_insertBatch', 100)
+ 6 APPPATH\Database\Seeds\SpbuSeeder.php(37): CodeIgniter\Database\BaseBuilder->insertBatch([...])
+ 7 SYSTEMPATH\Database\Seeder.php(155): App\Database\Seeds\SpbuSeeder->run()
+ 8 SYSTEMPATH\Test\DatabaseTestTrait.php(234): CodeIgniter\Database\Seeder->call('App\\Database\\Seeds\\SpbuSeeder')
+ 9 SYSTEMPATH\Test\DatabaseTestTrait.php(220): SpbuDatabaseTest->seed('App\\Database\\Seeds\\SpbuSeeder')
+10 SYSTEMPATH\Test\DatabaseTestTrait.php(201): SpbuDatabaseTest->runSeeds()
+11 SYSTEMPATH\Test\DatabaseTestTrait.php(69): SpbuDatabaseTest->setUpSeed()
+12 SYSTEMPATH\Test\CIUnitTestCase.php(254): SpbuDatabaseTest->setUpDatabase()
+13 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(2471): CodeIgniter\Test\CIUnitTestCase->setUp()
+14 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(2374): PHPUnit\Framework\TestCase->invokeHookMethods(Object(PHPUnit\Runner\HookMethodCollection), Object(PHPUnit\Event\DispatchingEmitter), 'beforeTestMethodCalled', 'beforeTestMethodErrored', 'beforeTestMethodFinished')
+15 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(511): PHPUnit\Framework\TestCase->invokeBeforeTestHookMethods([...], Object(PHPUnit\Event\DispatchingEmitter))
+16 VENDORPATH\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(86): PHPUnit\Framework\TestCase->runBare()
+17 VENDORPATH\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner->run(Object(SpbuDatabaseTest))
+18 VENDORPATH\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase->run()
+19 VENDORPATH\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+20 VENDORPATH\phpunit\phpunit\src\TextUI\Application.php(210): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+21 VENDORPATH\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run([...])
+ERROR - 2026-12-11 23:51:30 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php:218
+Stack trace:
+#0 C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php(218): mysqli->real_connect('127.0.0.1', 'root', Object(SensitiveParameterValue), 'pertamina', 3306, '', 0)
+#1 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\laragon\www\spbu_tugas\system\Database\BaseBuilder.php(1661): CodeIgniter\Database\BaseConnection->query('SELECT `passwor...', Array, false)
+#4 C:\laragon\www\spbu_tugas\app\Controllers\Api.php(28): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(976): App\Controllers\Api->index()
+#6 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api))
+#7 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\laragon\www\spbu_tugas\system\Boot.php(434): CodeIgniter\CodeIgniter->run()
+#9 C:\laragon\www\spbu_tugas\system\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\laragon\www\spbu_tugas\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\laragon\www\spbu_tugas\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#12 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php:255
+Stack trace:
+#0 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\laragon\www\spbu_tugas\system\Database\BaseBuilder.php(1661): CodeIgniter\Database\BaseConnection->query('SELECT `passwor...', Array, false)
+#3 C:\laragon\www\spbu_tugas\app\Controllers\Api.php(28): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(976): App\Controllers\Api->index()
+#5 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api))
+#6 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\laragon\www\spbu_tugas\system\Boot.php(434): CodeIgniter\CodeIgniter->run()
+#8 C:\laragon\www\spbu_tugas\system\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\laragon\www\spbu_tugas\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\laragon\www\spbu_tugas\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#11 {main}
+ERROR - 2026-12-11 23:51:30 --> SPBU API error (login): Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+ERROR - 2026-12-11 23:51:39 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php:218
+Stack trace:
+#0 C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php(218): mysqli->real_connect('127.0.0.1', 'root', Object(SensitiveParameterValue), 'pertamina', 3306, '', 0)
+#1 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\laragon\www\spbu_tugas\system\Database\BaseBuilder.php(1661): CodeIgniter\Database\BaseConnection->query('SELECT `passwor...', Array, false)
+#4 C:\laragon\www\spbu_tugas\app\Controllers\Api.php(28): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(976): App\Controllers\Api->index()
+#6 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api))
+#7 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\laragon\www\spbu_tugas\system\Boot.php(434): CodeIgniter\CodeIgniter->run()
+#9 C:\laragon\www\spbu_tugas\system\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\laragon\www\spbu_tugas\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\laragon\www\spbu_tugas\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#12 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php:255
+Stack trace:
+#0 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\laragon\www\spbu_tugas\system\Database\BaseBuilder.php(1661): CodeIgniter\Database\BaseConnection->query('SELECT `passwor...', Array, false)
+#3 C:\laragon\www\spbu_tugas\app\Controllers\Api.php(28): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(976): App\Controllers\Api->index()
+#5 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api))
+#6 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\laragon\www\spbu_tugas\system\Boot.php(434): CodeIgniter\CodeIgniter->run()
+#8 C:\laragon\www\spbu_tugas\system\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\laragon\www\spbu_tugas\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\laragon\www\spbu_tugas\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#11 {main}
+ERROR - 2026-12-11 23:51:39 --> SPBU API error (login): Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+ERROR - 2026-12-11 23:51:42 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php:218
+Stack trace:
+#0 C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php(218): mysqli->real_connect('127.0.0.1', 'root', Object(SensitiveParameterValue), 'pertamina', 3306, '', 0)
+#1 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\laragon\www\spbu_tugas\system\Database\BaseBuilder.php(1661): CodeIgniter\Database\BaseConnection->query('SELECT `passwor...', Array, false)
+#4 C:\laragon\www\spbu_tugas\app\Controllers\Api.php(28): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(976): App\Controllers\Api->index()
+#6 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api))
+#7 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\laragon\www\spbu_tugas\system\Boot.php(434): CodeIgniter\CodeIgniter->run()
+#9 C:\laragon\www\spbu_tugas\system\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\laragon\www\spbu_tugas\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\laragon\www\spbu_tugas\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#12 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php:255
+Stack trace:
+#0 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\laragon\www\spbu_tugas\system\Database\BaseBuilder.php(1661): CodeIgniter\Database\BaseConnection->query('SELECT `passwor...', Array, false)
+#3 C:\laragon\www\spbu_tugas\app\Controllers\Api.php(28): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(976): App\Controllers\Api->index()
+#5 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api))
+#6 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\laragon\www\spbu_tugas\system\Boot.php(434): CodeIgniter\CodeIgniter->run()
+#8 C:\laragon\www\spbu_tugas\system\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\laragon\www\spbu_tugas\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\laragon\www\spbu_tugas\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#11 {main}
+ERROR - 2026-12-11 23:51:42 --> SPBU API error (login): Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+ERROR - 2026-12-11 23:51:45 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php:218
+Stack trace:
+#0 C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php(218): mysqli->real_connect('127.0.0.1', 'root', Object(SensitiveParameterValue), 'pertamina', 3306, '', 0)
+#1 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\laragon\www\spbu_tugas\system\Database\BaseBuilder.php(1661): CodeIgniter\Database\BaseConnection->query('SELECT `passwor...', Array, false)
+#4 C:\laragon\www\spbu_tugas\app\Controllers\Api.php(28): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(976): App\Controllers\Api->index()
+#6 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api))
+#7 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\laragon\www\spbu_tugas\system\Boot.php(434): CodeIgniter\CodeIgniter->run()
+#9 C:\laragon\www\spbu_tugas\system\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\laragon\www\spbu_tugas\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\laragon\www\spbu_tugas\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#12 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\laragon\www\spbu_tugas\system\Database\MySQLi\Connection.php:255
+Stack trace:
+#0 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\laragon\www\spbu_tugas\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\laragon\www\spbu_tugas\system\Database\BaseBuilder.php(1661): CodeIgniter\Database\BaseConnection->query('SELECT `passwor...', Array, false)
+#3 C:\laragon\www\spbu_tugas\app\Controllers\Api.php(28): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(976): App\Controllers\Api->index()
+#5 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(522): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Api))
+#6 C:\laragon\www\spbu_tugas\system\CodeIgniter.php(365): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\laragon\www\spbu_tugas\system\Boot.php(434): CodeIgniter\CodeIgniter->run()
+#8 C:\laragon\www\spbu_tugas\system\Boot.php(73): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\laragon\www\spbu_tugas\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 C:\laragon\www\spbu_tugas\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#11 {main}
+ERROR - 2026-12-11 23:51:45 --> SPBU API error (login): Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
