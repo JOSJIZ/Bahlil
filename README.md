@@ -1,4 +1,4 @@
-# Stok BBM SPBU - CodeIgniter  4
+# Stok BBM SPBU - CodeIgniter 4
 
 Aplikasi operasional stok BBM berbasis CodeIgniter 4 dan MySQL/MariaDB.
 
